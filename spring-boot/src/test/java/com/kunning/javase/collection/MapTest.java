@@ -34,17 +34,7 @@ import java.util.TreeMap;
  */
 public class MapTest {
 
-    // 使用Properties处理属性文件
-    public void test6() throws FileNotFoundException, IOException {
-        Properties pros = new Properties();
-        pros.load(new FileInputStream(new File("1.properties")));
 
-        String name = pros.getProperty("name");
-        System.out.println(name);
-
-        String gender = pros.getProperty("gender");
-        System.out.println(gender);
-    }
 
     // 定制排序
     public void test5() {
