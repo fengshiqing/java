@@ -34,6 +34,13 @@
             <scope>compile</scope>
         </dependency>
 
+        <!--实体类中的 各种校验注解，需要用到此jar包-->
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+        </dependency>
+
+
         <!--打印类的布局-->
         <!-- https://mvnrepository.com/artifact/org.openjdk.jol/jol-core -->
         <dependency>
