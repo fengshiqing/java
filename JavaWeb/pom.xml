@@ -312,11 +312,12 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
                 <configuration>
                     <encoding>UTF-8</encoding>
                     <source>8</source>
                     <target>8</target>
+                    <!-- JDK 23+ 默认关闭注解处理，需显式开启以让 Lombok 生效 -->
+                    <proc>full</proc>
                 </configuration>
             </plugin>
         </plugins>

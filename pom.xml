@@ -28,11 +28,11 @@
 
     <!-- 全局配置，父项目中定义的属性，子项目中可以直接使用，也可以在子项目中重新定义覆盖 -->
     <properties>
-        <java.version>21</java.version>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <java.version>25</java.version>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
         <!-- 最佳实践：使用 release 替代单独的 source 和 target -->
-        <maven.compiler.release>21</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
 
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -52,6 +52,13 @@
 
     <dependencyManagement>
         <dependencies>
+
+            <!--Spring Boot 3.2.4 默认的 Lombok 1.18.30 不支持 JDK 25 注解处理，显式覆盖版本-->
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>1.18.48</version>
+            </dependency>
 
             <!--Spring-Boot 版本管理-->
             <dependency>
@@ -84,5 +91,21 @@
 
         </dependencies>
     </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.15.0</version>
+                    <configuration>
+                        <!-- JDK 23+ 在 release 23 及以上默认关闭注解处理，需显式开启以让 Lombok 生效 -->
+                        <proc>full</proc>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 
 </project>
