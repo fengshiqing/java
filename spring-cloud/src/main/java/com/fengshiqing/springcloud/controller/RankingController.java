@@ -5,8 +5,6 @@ import com.fengshiqing.common.model.RespData;
 import com.fengshiqing.springcloud.service.RankingCommonService;
 import com.fengshiqing.springcloud.service.RankingService;
 import com.fengshiqing.springcloud.service.dto.RankingDto;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -23,7 +21,6 @@ import java.util.List;
  * @author 冯仕清
  * @since 2025-04-04
  */
-@Tag(name = "排行榜", description = "排行榜")
 @AllArgsConstructor
 @RestController
 public class RankingController {
@@ -41,7 +38,6 @@ public class RankingController {
      *
      * @return Resp
      */
-    @Operation(summary = "刷新榜单", description = "刷新榜单")
     @PutMapping(value = "/ranking/v1/update/{rankType}")
     public Resp updateRanking(@PathVariable("rankType") String rankType, @RequestParam @Valid @NotBlank String bizId) {
         // 1、刷新榜单
@@ -61,7 +57,6 @@ public class RankingController {
      *
      * @return Resp
      */
-    @Operation(summary = "查询某个榜单", description = "查询某个榜单")
     @PutMapping(value = "/ranking/v1/query/{rankType}")
     public Resp selectAndCalcRanking(@PathVariable("rankType") String rankType) {
         List<RankingDto> rankingEntityList = rankingService.selectAndCalcRanking(rankType);
