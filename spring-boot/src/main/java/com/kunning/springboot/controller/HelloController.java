@@ -1,16 +1,15 @@
 package com.kunning.springboot.controller;
 
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
-
 import com.kunning.springboot.model.BizException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * 功能描述：Hello World
@@ -19,8 +18,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
  * @since 2021-12-17
  */
 @Slf4j
-@Controller
-@ResponseBody
+@RestController
 public class HelloController {
 
     @RequestMapping("/hello")
