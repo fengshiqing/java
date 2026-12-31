@@ -7,8 +7,7 @@ import com.kunning.springboot.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,10 +24,10 @@ import java.util.List;
  * @author 冯仕清
  * @since 2019-10-01
  */
+@Slf4j
 @Controller
 @ResponseBody
 public class UserController {
-    private static final Logger LOGGER = LoggerFactory.getLogger(UserController.class);
 
     private final UserService userService;
 
@@ -48,14 +47,14 @@ public class UserController {
      */
     @RequestMapping(value = "/signin", produces = MediaType.APPLICATION_JSON_VALUE)
     public Resp signin(HttpServletRequest request, HttpSession session) {
-        LOGGER.info("【signin】【start】");
+        log.info("【signin】【start】");
 
         session.setAttribute("_user", request.getHeaderNames());
 
         System.out.println(request.getAuthType());
         System.out.println(request.getHeaderNames());
 
-        LOGGER.info("【signin】【end】");
+        log.info("【signin】【end】");
         return new Resp(200, "登录成功");
     }
 
@@ -67,9 +66,9 @@ public class UserController {
      */
     @PostMapping(value = "/register", produces = MediaType.APPLICATION_JSON_VALUE)
     public Resp register(@RequestBody @Valid UserDto userDto) {
-        LOGGER.info("【register】【start】");
+        log.info("【register】【start】");
         userService.register(userDto);
-        LOGGER.info("【register】【end】");
+        log.info("【register】【end】");
         return new Resp(200, "注册成功");
     }
 
@@ -82,31 +81,31 @@ public class UserController {
     @PostMapping(value = "/signout", produces = MediaType.APPLICATION_JSON_VALUE)
     public Resp signout(@RequestBody UserDto userDto, HttpSession session) {
         session.invalidate();
-        LOGGER.info("【signout】【start】【username:{}】", userDto.getUsername());
+        log.info("【signout】【start】【username:{}】", userDto.getUsername());
         return new Resp(200, "退出成功");
     }
 
 
     @GetMapping(value = "/allUser")
     public RespData<List<UserDto>> queryAllUser() {
-        LOGGER.info("【queryAllUser】【开始执行】");
+        log.info("【queryAllUser】【开始执行】");
 
         List<UserDto> userDtoList = userService.queryAllUser();
-        LOGGER.info("【参数：】【userList:{}】", userDtoList);
+        log.info("【参数：】【userList:{}】", userDtoList);
 
-        LOGGER.info("【signout】【end】");
+        log.info("【signout】【end】");
         return new RespData<>(userDtoList);
     }
 
 
     @GetMapping(value = "/user")
     public String queryUserById(int userId) {
-        LOGGER.info("【queryAllUser】【开始执行】");
+        log.info("【queryAllUser】【开始执行】");
 
         UserDto userDto = userService.queryUserById(userId);
-        LOGGER.info("【参数：】【userDto:{}】", userDto);
+        log.info("【参数：】【userDto:{}】", userDto);
 
-        LOGGER.info("【signout】【end】");
+        log.info("【signout】【end】");
         return "【queryAllUser - Hello World!】";
     }
 

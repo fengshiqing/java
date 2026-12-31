@@ -7,8 +7,7 @@ import java.util.Map;
 import com.kunning.springboot.model.BizException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -19,14 +18,14 @@ import org.springframework.web.bind.annotation.ResponseBody;
  * @author 冯仕清
  * @since 2021-12-17
  */
+@Slf4j
 @Controller
 @ResponseBody
 public class HelloController {
-    private static final Logger LOGGER = LoggerFactory.getLogger(HelloController.class);
 
     @RequestMapping("/hello")
     public String hello(HttpServletRequest request) {
-        LOGGER.info("【HelloController】");
+        log.info("【HelloController】");
         return "hello 你好, " + request.getRemoteUser();
     }
 

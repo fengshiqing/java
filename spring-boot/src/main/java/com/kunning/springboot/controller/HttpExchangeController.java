@@ -5,7 +5,7 @@
 package com.kunning.springboot.controller;
 
 import com.kunning.springboot.service.client.ProductClient;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,7 +19,7 @@ import java.util.Map;
  * @author 冯仕清
  * @since 2022-04-23
  */
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Slf4j
 @RestController
 public class HttpExchangeController {

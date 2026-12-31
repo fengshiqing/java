@@ -35,10 +35,3 @@ spring:
       password: nacos
       file-extension: properties
 
-
-aa: 本地环境
-user:
-  id: 1
-  age: 18
-  sex: 1
-  name: fengshiqing
