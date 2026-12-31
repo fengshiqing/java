@@ -8,7 +8,7 @@ import java.util.LinkedList;
 
 public class LinkedListTest {
 
-	public static void main(String[] args) {
+	static void main(String[] args) {
 		DuiLie dl = new DuiLie();
 		dl.myadd("java001");
 		dl.myadd("java002");

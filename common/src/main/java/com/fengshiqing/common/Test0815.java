@@ -20,7 +20,7 @@ public class Test0815 {
      *
      * @param args 参数
      */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         Type genericSuperclass = B.class.getGenericSuperclass(); // 区别于 getSuperClass，getGenericSuperClass方法会保留泛型类型。
 

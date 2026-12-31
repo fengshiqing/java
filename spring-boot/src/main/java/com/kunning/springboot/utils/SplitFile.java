@@ -37,7 +37,7 @@ public class SplitFile {
         fos.close();
     }
 
-    public static void main(String[] args) throws IOException {
+    static void main(String[] args) throws IOException {
         SplitFile.readTxt();
     }
 

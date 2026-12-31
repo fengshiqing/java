@@ -29,7 +29,7 @@ public class CacheLine {
         arr[1] = new T();
     }
 
-    public static void main(String[] args) throws InterruptedException {
+    static void main(String[] args) throws InterruptedException {
         Thread t1 = new Thread(() -> {
             for (long i=0; i<1000_0000; i++) {
                 arr[0].x = i;

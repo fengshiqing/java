@@ -24,7 +24,7 @@ public class VolatileTest {
         System.out.println("m end");
     }
 
-    public static void main(String[] args) throws InterruptedException, IOException {
+    static void main(String[] args) throws InterruptedException, IOException {
         new Thread(VolatileTest::m, "t1").start();
 
         // new Thread(new Runnable() {

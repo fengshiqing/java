@@ -24,7 +24,7 @@ public class MyApplication {
      */
     public static ConfigurableApplicationContext appContext;
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         appContext = SpringApplication.run(MyApplication.class, args);
 
         log.info("                ┏━━┓╻  ╻┏━━╸┏━━╸┏━━╸┏━━┓┏━━┓");

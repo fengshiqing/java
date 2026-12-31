@@ -181,7 +181,7 @@ public class SnowflakeIdUtils {
     /**
      * 测试
      */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         long id = SnowflakeIdUtils.nextId();
         System.out.println(id);
         System.out.println("000CCI" + id);
